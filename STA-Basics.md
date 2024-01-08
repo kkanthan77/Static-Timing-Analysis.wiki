@@ -78,4 +78,121 @@ quantity
    1. In STA, the paths are timed based upon valid start points and valid endpoints.
       Valid start points : Input ports, clock pins of synchronous design 
       Valid end points   : Output ports and data input pins of synchronous devices
+      
+      i. from an input port to an output port. \
+     ii. from an input port to an input of a flip-flop or a memory. \
+    iii. from the clock pin of a flip-flop or a memory to an input of flipflop or a memory.\
+     iv. from the clock pin of a flip-flop to an output port.
+   2. Timing paths are sorted into path groups by the clock associated with the endpoint of the path.
+   3. STA and reporting are done separately on each path group.
 
+7. Other important constraints to accurately model the environment of a design
+    
+    1. Apart from 'create_clock', 'set_input_delay', and 'set_output_delay' there are few other constraints to perform accurate timing analysis. 
+    2. They are :
+       A. For inputs :  
+          a. set_drive   
+     
+             i. This command explicitly specifies a value for the drive resistance at the input pin of the DUA. \
+            ii. The smaller the drive value, the higher the drive strength. \
+           iii. A resistance value of 0 implies an infinite drive strength.
+
+          b. set_driving_cell
+
+             i. This offers a more convenient and accurate approach in describing the drive capability of a port. \
+            ii. This is used to specify a cell driving an input port.\
+           iii. It is also used to calculate the transition time at the first cell and to compute the delay from the input port to the first cell in the presence of any interconnect.
+
+         c. set_input_transition
+           
+            i. This specification offers a convenient way of expressing the slew at an input port. \
+           ii. A reference clock can optionally be specified.
+
+        2. Above two commands are used to model the drive strength of the external source that drives an input port of the block. In the absence of these specifications, all inputs are assumed to have an infinite drive strength. 
+ 
+        3. A slew value at an input is needed to determine the delay of the first cell in the input path. In the absence of this specification, an ideal transition value of 0 is assumed.
+       
+          
+
+       B. For outputs:
+
+          a. set_load
+    
+            i. This places a capacitive load on output ports to model the external load being 
+               driven by the output port. Default value is 0. 
+
+           ii. This load can be specified as an explicit capacitance value or as an input pin capacitance of a cell.
+
+8. Design Rule Checks
+
+  1. These checks ensures that all ports and pins in the design meet the specified limits for transition time (slew) and capacitance.
+  
+           a. set_max_transition. 
+
+                 i. Transition time is computed as a part of delay calculation = drive resistance of pin * total capacitance of net
+
+           b. set_max_capacitance
+                 i. Capacitance on a net is calculated by taking the sum of all the pin capacitances plus any IO load plus any interconnect capacitance on the net.
+
+2. Other design rule checks are set_max_fanout and set_max_area. These checks usually apply for synthesis not for STA.
+
+9. Virtual Clocks
+
+        i. A virtual clock is a clock that exists but is not associated with any pin or port of the design. 
+
+       ii. It is used as a reference in STA analysis to specify input and output delays relative to a clock.
+       iii. This is defined with no specifications of the source port or pin.
+
+10. Refining the Timing Analysis
+
+i. Four common commands that are used to constraint the analysis space are as follows.
+
+   a. set_case_analysis 
+     
+      i. This specifies a constant value on a pin of a call or an input port.
+
+   b. set_disable_timing 
+     
+      i. This breaks a timing arc of a cell.
+
+   c. set_false_path
+     
+      i. This specifies paths that are not real which implies that these paths are not checked in STA
+
+   d. set_multicycle_path 
+ 
+      i. This specifies the paths that can take longer than one clock cycle
+
+11. Specifying inactive signals
+    A. set_case_analysis
+
+    i. If certain signals have a constant value in a specific mode, it is better to give the constant values to STA. \
+   ii. This helps in reducing the analysis space in addition to not reporting any paths that are irrelevant. \
+  iii. Such constant signals are specified by using the set_case_analysis specification. \
+   iv. When a design can run on multiple clock, and the selection of appropriate clock is controlled by multiplexers. To make STA analysis easier and reduce CPU run time, it is beneficial to do STA for each clock selection separately.
+
+12. Breaking Timing arcs
+ 
+    i. It is possible that certain path through a cell cannot occur. In such case, it is useful to break the timing arc between the pins or ports. \
+   ii. It is done using set_disable_timing SDC command.\
+  iii. Another example of similar usage is to disable the minimum clock pulse width check of a fli-flop.
+
+13. Point to point specification
+
+    i. set_max_delay
+   ii. set_min_delay
+
+14. Path segmentation
+
+    i. Breaking up a timing path into smaller paths can be timed is referred to as path segmentation.\
+   ii. A timing path has a start point and an end point. \
+  iii. Additional startpoints and endpoints on a timing path can be created using the set_input_delay and set_output_delay specifications.\
+   iv. set_input_delay which defines a startpoint, is typically specified on an output of a cell.\
+    v. set_output_delay which defines a new endpoint is typically specified on an input of a cell.
+
+![image](https://github.com/kkanthan77/Static-Timing-Analysis/assets/151114338/81fd427d-1126-4bbc-bfcb-d849c0e3909e)
+
+
+
+
+ 
