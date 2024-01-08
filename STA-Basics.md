@@ -73,3 +73,9 @@ quantity
 ![image](https://github.com/kkanthan77/Static-Timing-Analysis/assets/151114338/5e607776-081a-4c64-b2ab-36c30a73e0e7)
 
    Output must be ready at the output port before the shaded region starts and should be stable all the way through the shaded region
+
+6. Timing path groups
+   1. In STA, the paths are timed based upon valid start points and valid endpoints.
+      Valid start points : Input ports, clock pins of synchronous design 
+      Valid end points   : Output ports and data input pins of synchronous devices
+
