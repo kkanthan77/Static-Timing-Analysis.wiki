@@ -217,3 +217,25 @@
 
 * WCS ( process : slow, Power supply : low : Temperature : High )
 * WCS ( process : slow, Power supply : low : Temperature : High )
+
+
+### Reasons for Paths failing timing
+
+* Missing HOLD constraint (N-1) for multicycle path
+* Inverted Generated Clocks
+* Large I/O delays
+* Large delays and Transition times
+   * High Fanout nets  : Not buffered properly 
+   * Long nets         : Nets which need buffer insertion between them
+   * Memory paths      : Paths that typically fail due to large setup times on memory inputs and large output delays on memory outputs.
+  
+* Path not optimized 
+* Paths still not meeting the timing
+  * Cells to be moved closer to minimize the routing interconnect distance
+### Useful Skew
+
+* This can be used to address setup and hold timing violations
+* Useful skew is where one purposefully imbalances the clock trees, especially the launch and capture paths of a failing path so that the timing passes on that path.
+* Capture clock can be delayed so that the clock at the capture flop arrives later when the data is ready.
+Launch path can be made shorter so that the data from the launch flop  is launched earlier to meet the timing.
+* 
