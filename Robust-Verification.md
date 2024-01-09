@@ -68,5 +68,16 @@
 
 * The second rule applies when the data signal arrives while the latch is transparent (between opening and closing edge). The output of the latch, rather than the clock pin, is used as the launch point for the next stage. 
 
-### Data to Data checks
+### Clock Gating checks
 
+* A clock gating check occurs when a gating signal control the path of a clock signal at a logic cell.
+
+* **One condition** for  a clock gating check is that the clock that goes through the cell must be used as a clock downstream.
+
+* The downstream clock usage can be either as a flip-flop clock or it can fanout to an output port or as a generated clock that refers to the output of the gating cell as its master.
+
+* If the clock is not used as a clock after the gating cell, then no clock gating check is inferred.
+
+* **Another condition** for the clock gating check applies to the gating signal. The signal at the gating pin of the check should not be a clock or if it is a clock, it should not be used as a clock downstream.
+
+### Types of clock gating checks inferred
