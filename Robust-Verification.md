@@ -81,3 +81,6 @@
 * **Another condition** for the clock gating check applies to the gating signal. The signal at the gating pin of the check should not be a clock or if it is a clock, it should not be used as a clock downstream.
 
 ### Types of clock gating checks inferred
+
+* Active-high clock gating check : Occurs when the gating cell has an and or a nand function
+* Active-low clock gating check  : Occurs when the gating cell has a nor or an or function
