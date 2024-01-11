@@ -215,27 +215,21 @@
 
 ### PVT corners
 
-* WCS ( process : slow, Power supply : low : Temperature : High )
-* WCS ( process : slow, Power supply : low : Temperature : High )
+* WCS    ( process : slow,   Power supply : low , Temperature : High )
+* BCF    ( process : fast,   Power supply : high, Temperature : low)
+* Typical( process : typical,Power supply : nominal, Temperature : nominal)
+* WCL    ( process : Worst-case slow at cold,   Power supply : low ,    Temperature : low)
 
+### Global Process Variations
 
-### Reasons for Paths failing timing
+* Also called as inter-die device variations
 
-* Missing HOLD constraint (N-1) for multicycle path
-* Inverted Generated Clocks
-* Large I/O delays
-* Large delays and Transition times
-   * High Fanout nets  : Not buffered properly 
-   * Long nets         : Nets which need buffer insertion between them
-   * Memory paths      : Paths that typically fail due to large setup times on memory inputs and large output delays on memory outputs.
-  
-* Path not optimized 
-* Paths still not meeting the timing
-  * Cells to be moved closer to minimize the routing interconnect distance
-### Useful Skew
+* Variations in the process parameters which impact all devices on a die similarly.
 
-* This can be used to address setup and hold timing violations
-* Useful skew is where one purposefully imbalances the clock trees, especially the launch and capture paths of a failing path so that the timing passes on that path.
-* Capture clock can be delayed so that the clock at the capture flop arrives later when the data is ready.
-Launch path can be made shorter so that the data from the launch flop  is launched earlier to meet the timing.
-* 
+### Local Process Variations
+
+* Intra-die device variations
+
+* Variations in the process parameters can effect the devices differently on a given die.
+
+* This implies that identical devices placed side by side behaves differently on a same die.
