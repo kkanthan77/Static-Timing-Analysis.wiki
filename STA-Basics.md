@@ -1,3 +1,29 @@
+# Static Timing Analysis
+
+  * Analysis of the design for timing issues
+  * STA provides a faster and simpler way of checking and analyzing all the timing paths in a design for any timing violations.
+
+### Modelling of a gate level netlsit
+
+  * STA can be modeled for the following reasons
+  
+     * How the interconnect is modeled - Ideal interconnect, wire load model, global routes with approximate RCs, or real routes with accurate RCs
+     * How clocks are modeled - ideal or propagated
+     * Whether coupling between signals is included - whether any cross-talk noise is analyzed or not
+
+### Slew
+
+     * Slew the rate of change
+     * It is measured in terms of transition time
+     * Transition time and slew are inversely related to each other
+
+### Skew
+    
+     * Difference in timing between two or more signals.
+     * Clock Latency : Time taken from the clock to reach from clock start point to the clock end point. 
+       * Source Latency and Network Latency 
+     * Clock skew    : Difference in arrival times of clocks at different end points.
+
 ### Clock Uncertainity
 ### Clock Latency
 
