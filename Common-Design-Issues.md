@@ -1,5 +1,5 @@
 # Common Issues
-## Antenna Effect or Plasma Induced Gate Oxide damage
+# Antenna Effect or Plasma Induced Gate Oxide damage
 
 * Gate Oxide of a MOS transistor is the most sensitive part and special care needs to taken to prevent it from getting damaged.
 
@@ -59,4 +59,8 @@
 * _**Antenna diode**_
   
   * Should be kept near to the gate and reverse biased.
-  
+
+# Latch-up in CMOS
+
+### Latch-up
+* This is a condition where a low impedance path is formed between supply pin and ground.
