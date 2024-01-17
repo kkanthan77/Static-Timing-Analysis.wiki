@@ -8,7 +8,7 @@
 * Though this happens during the fabrication stage, fabrication lab provides the antenna rule file which must be checked and designed should be cleaned during the physical sign-off stage.
 
 * FEOL - Front End of the Line, this involves the fabrication of all MOS transistors.
-  BEOL - Back End of the Line, this involves the fabrication of metal interconnects. Antenna effect comes into picture during BEOL.
+* BEOL - Back End of the Line, this involves the fabrication of metal interconnects. Antenna effect comes into picture during BEOL.
 
 ### Plasma Etching
 
