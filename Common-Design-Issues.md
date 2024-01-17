@@ -80,15 +80,17 @@
 
 ### Vout <= -0.7v
 
-* n+ is forward biases due to the applied potential.
+* n+ is forward biased due to the applied potential.
   
 ![image](https://github.com/kkanthan77/Static-Timing-Analysis/assets/151114338/652bf369-067d-4d01-b8dc-d41393a1d1b6)
 
 
 * Eventually, electron injection happens and will flow through the collector.
 
-* NWELL doping shouldn't be high, it affects PMOS doming concentration.
+* NWELL doping shouldn't be high, it affects PMOS doping concentration.
+
 * If NWELL doping is low, there will be considerable voltage drop 
+
 * P+ region is at a potential of VDD-0.7v and is of forward biased. This will lead to the PN juntion to be forward biased.
 
 ![image](https://github.com/kkanthan77/Static-Timing-Analysis/assets/151114338/0966f4fc-b154-4785-bb69-9c5998cfbb3c)
