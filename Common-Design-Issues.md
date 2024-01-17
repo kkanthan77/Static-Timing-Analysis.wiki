@@ -84,8 +84,6 @@
   
 ![image](https://github.com/kkanthan77/Static-Timing-Analysis/assets/151114338/652bf369-067d-4d01-b8dc-d41393a1d1b6)
 
-  
-/151114338/b4928073-392d-4cc1-8232-018b6f48a9e1)
 
 * Eventually, electron injection happens and will flow through the collector.
 
