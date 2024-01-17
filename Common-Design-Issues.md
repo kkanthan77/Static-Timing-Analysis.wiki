@@ -71,8 +71,8 @@
 
 * NPN & PNP transistors are merged together 
   
-  PNP -> Base is the collector of NPN \
-  NPN -> Base is the collector of PNP 
+  * PNP -> Base is the collector of NPN
+  * NPN -> Base is the collector of PNP 
 
 ![image](https://github.com/kkanthan77/Static-Timing-Analysis/assets/151114338/eafb5704-3a31-4a5c-9071-2060770a774b)
 
